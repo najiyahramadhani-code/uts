@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JIFASHION - Official Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        
+        .hero-gradient {
+            background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 20%, #E85D33 100%);
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            animation: marquee 15s linear infinite;
+        }
+
+        #toast {
+            visibility: hidden; min-width: 250px; background-color: #000; color: #fff;
+            text-align: center; border-radius: 50px; padding: 16px; position: fixed;
+            z-index: 100; left: 50%; bottom: 30px; transform: translateX(-50%);
+            font-size: 12px; font-weight: 800; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        #toast.show { visibility: visible; animation: fadein 0.5s, fadeout 0.5s 2.5s; }
+        @keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 30px; opacity: 1;} }
+        @keyframes fadeout { from {bottom: 30px; opacity: 1;} to {bottom: 0; opacity: 0;} }
+    </style>
+</head>
+<body class="bg-white text-black">
+
+    <div id="toast">Berhasil ditambahkan ke keranjang! 🛒</div>
+
+    <header class="flex justify-between items-center px-12 py-4 border-b border-gray-100 sticky top-0 bg-white/90 backdrop-blur-md z-50">
+        <div class="text-2xl font-black italic tracking-tighter uppercase">JIFASHION</div>
+        <nav class="hidden md:flex space-x-8 text-[13px] font-bold text-gray-800 uppercase">
+            <a href="#home" class="text-orange-600">Home</a>
+            <a href="#new-arrival" class="text-orange-600">Shop</a>
+            <a href="#checkout" class="text-orange-600">Checkout</a>
+            <a href="#Katalog" class="text-orange-600">Katalog</a>
+        </nav>
+        <div class="flex items-center space-x-5 text-sm">
+            <div class="relative">
+                <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
+                <input type="text" placeholder="Search" class="bg-gray-100 pl-9 pr-4 py-1.5 rounded-full text-xs outline-none w-44">
+            </div>
+            <i class="fas fa-shopping-bag cursor-pointer"></i>
+        </div>
+    </header>
+
+    <section id="home" class="hero-gradient relative overflow-hidden flex flex-col items-center pt-6">
+        <h1 class="text-[11vw] font-black leading-none tracking-tighter uppercase mb-4">FEEL THE VIBES</h1>
+        <div class="bg-black text-white py-3 w-full overflow-hidden border-y border-black">
+            <div class="animate-marquee whitespace-nowrap text-[10px] font-bold uppercase tracking-widest">
+                <span class="px-4">Catch the style <span class="mx-2 text-orange-500">✴</span> Catch the style <span class="mx-2 text-orange-500">✴</span> Catch the style <span class="mx-2 text-orange-500">✴</span></span>
+                <span class="px-4">Catch the style <span class="mx-2 text-orange-500">✴</span> Catch the style <span class="mx-2 text-orange-500">✴</span> Catch the style <span class="mx-2 text-orange-500">✴</span></span>
+            </div>
+        </div>
+
+        <div class="container mx-auto px-12 grid grid-cols-12 relative min-h-[550px] mt-10">
+            <div class="col-span-4 self-center pb-20 z-10">
+                <h2 class="text-3xl font-extrabold leading-tight mb-4 uppercase">Get ready for new<br>season with JIFASHION</h2>
+                <a href="#new-arrival" class="bg-black text-white text-[11px] font-bold px-8 py-3 rounded-full uppercase tracking-tighter inline-block hover:scale-105 transition">
+                    Explore Items
+                </a>
+            </div>
+            <div class="col-span-4 relative flex justify-center items-end">
+                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1000" class="w-full h-full object-cover object-top" alt="Main Model">
+            </div>
+        </div>
+    </section>
+
+    <section id="new-arrival" class="px-12 py-16">
+        <h2 class="text-4xl font-black tracking-tight mb-8">New Arrival</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-[#F8F8F8] p-4 rounded-[2rem] flex flex-col shadow-sm">
+                <div class="flex items-center space-x-5 mb-4">
+                    <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=400" class="w-24 h-24 object-cover rounded-2xl">
+                    <div>
+                        <h3 class="font-bold text-lg">Daisy Shirt</h3>
+                        <p class="font-black text-lg">$58.00</p>
+                    </div>
+                </div>
+                <div class="flex space-x-2">
+                    <button onclick="beliLangsung('Daisy Shirt', 580000)" class="flex-1 bg-black text-white text-[10px] font-bold py-2 rounded-xl uppercase">Beli</button>
+                    <button onclick="showToast()" class="p-2 border border-black rounded-xl hover:bg-black hover:text-white transition"><i class="fas fa-cart-plus"></i></button>
+                </div>
+            </div>
+            <div class="bg-[#F8F8F8] p-5 rounded-[2rem] flex flex-col shadow-sm">
+                <div class="flex items-center space-x-5 mb-4">
+                    <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400" class="w-24 h-24 object-cover rounded-2xl flex-shrink-0">
+                    <div>
+                        <h3 class="font-bold text-lg leading-none mb-1">Rei Jacket</h3>
+                        <p class="font-black text-lg">$67.00</p>
+                    </div>
+                </div>
+                <div class="flex space-x-2">
+                    <button onclick="beliLangsung('Rei Jacket', 670000)" class="flex-1 bg-black text-white text-[10px] font-bold py-2 rounded-xl uppercase">Beli</button>
+                    <button onclick="showToast()" class="p-2 border border-black rounded-xl hover:bg-black hover:text-white transition"><i class="fas fa-cart-plus"></i></button>
+                </div>
+            </div>
+            <div class="bg-[#F8F8F8] p-5 rounded-[2rem] flex flex-col shadow-sm">
+                <div class="flex items-center space-x-5 mb-4">
+                    <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400" class="w-24 h-24 object-cover rounded-2xl flex-shrink-0">
+                    <div>
+                        <h3 class="font-bold text-lg leading-none mb-1">Rozz Jacket</h3>
+                        <p class="font-black text-lg">$55.00</p>
+                    </div>
+                </div>
+                <div class="flex space-x-2">
+                    <button onclick="beliLangsung('Rozz Jacket', 550000)" class="flex-1 bg-black text-white text-[10px] font-bold py-2 rounded-xl uppercase">Beli</button>
+                    <button onclick="showToast()" class="p-2 border border-black rounded-xl hover:bg-black hover:text-white transition"><i class="fas fa-cart-plus"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="best-seller" class="px-12 pb-20">
+        <h2 class="text-4xl font-black tracking-tight mb-8 uppercase">Best Seller</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+            <div class="flex flex-col">
+                <div class="aspect-[3/4] rounded-[2.5rem] bg-gray-200 mb-4 overflow-hidden relative shadow-sm">
+                    <img src="https://images.pexels.com/photos/1496647/pexels-photo-1496647.jpeg?auto=compress&cs=tinysrgb&w=500" class="w-full h-full object-cover">
+                </div>
+                <h3 class="font-bold text-sm">Moonlight Shades</h3>
+                <p class="font-black text-lg mb-3">$48.00</p>
+                <div class="flex flex-col space-y-2">
+                    <button onclick="beliLangsung('Moonlight Shades', 480000)" class="w-full bg-black text-white text-center text-[10px] font-bold py-2.5 rounded-full uppercase">Beli</button>
+                    <button onclick="showToast()" class="w-full border border-gray-300 text-[10px] font-bold py-2.5 rounded-full uppercase">Keranjang</button>
+                </div>
+            </div>
+            <div class="flex flex-col">
+                <div class="aspect-[3/4] rounded-[2.5rem] bg-gray-200 mb-4 overflow-hidden relative shadow-sm">
+                    <img src="https://images.pexels.com/photos/1183266/pexels-photo-1183266.jpeg?auto=compress&cs=tinysrgb&w=500" class="w-full h-full object-cover">
+                </div>
+                <h3 class="font-bold text-sm">Star Neon Jacket</h3>
+                <p class="font-black text-lg mb-3">$70.00</p>
+                <div class="flex flex-col space-y-2">
+                    <button onclick="beliLangsung('Star Neon Jacket', 700000)" class="w-full bg-black text-white text-center text-[10px] font-bold py-2.5 rounded-full uppercase">Beli</button>
+                    <button onclick="showToast()" class="w-full border border-gray-300 text-[10px] font-bold py-2.5 rounded-full uppercase">Keranjang</button>
+                </div>
+            </div>
+            <div class="flex flex-col">
+                <div class="aspect-[3/4] rounded-[2.5rem] bg-gray-200 mb-4 overflow-hidden relative shadow-sm">
+                    <img src="https://images.pexels.com/photos/1598505/pexels-photo-1598505.jpeg?auto=compress&cs=tinysrgb&w=500" class="w-full h-full object-cover">
+                </div>
+                <h3 class="font-bold text-sm">Gaby Half-Zipped</h3>
+                <p class="font-black text-lg mb-3">$45.00</p>
+                <div class="flex flex-col space-y-2">
+                    <button onclick="beliLangsung('Gaby Half-Zipped', 450000)" class="w-full bg-black text-white text-center text-[10px] font-bold py-2.5 rounded-full uppercase">Beli</button>
+                    <button onclick="showToast()" class="w-full border border-gray-300 text-[10px] font-bold py-2.5 rounded-full uppercase">Keranjang</button>
+                </div>
+            </div>
+            <div class="flex flex-col">
+                <div class="aspect-[3/4] rounded-[2.5rem] bg-gray-200 mb-4 overflow-hidden relative shadow-sm">
+                    <img src="https://images.pexels.com/photos/1018911/pexels-photo-1018911.jpeg?auto=compress&cs=tinysrgb&w=500" class="w-full h-full object-cover">
+                </div>
+                <h3 class="font-bold text-sm">Smith Sweatshirt</h3>
+                <p class="font-black text-lg mb-3">$39.00</p>
+                <div class="flex flex-col space-y-2">
+                    <button onclick="beliLangsung('Smith Sweatshirt', 390000)" class="w-full bg-black text-white text-center text-[10px] font-bold py-2.5 rounded-full uppercase">Beli</button>
+                    <button onclick="showToast()" class="w-full border border-gray-300 text-[10px] font-bold py-2.5 rounded-full uppercase">Keranjang</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="checkout" class="py-16 bg-gray-50">
+        <div class="max-w-4xl mx-auto bg-white rounded-[3rem] shadow-2xl overflow-hidden border border-gray-100">
+            <div class="bg-black p-10 text-white text-center">
+                <h2 class="text-3xl font-black italic tracking-tighter mb-2 uppercase">Checkout Pesananmu</h2>
+                <p class="text-gray-400 text-[10px] uppercase font-bold tracking-widest">Isi data pembelian dengan lengkap dan benar.</p>
+            </div>
+
+            <form id="orderForm" class="p-10 grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="space-y-5">
+                    <h3 class="font-black uppercase text-xs tracking-widest border-b pb-2">Informasi Kontak</h3>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase mb-2 text-gray-500">Nama Lengkap</label>
+                        <input type="text" id="nama" placeholder="Contoh: Najiyah Ramadhani" class="w-full bg-gray-50 border rounded-2xl px-5 py-4 text-sm outline-none focus:border-orange-500 transition">
+                        <div id="err-nama" class="text-red-600 text-[10px] font-bold mt-1 hidden">Nama wajib diisi!</div>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase mb-2 text-gray-500">Email</label>
+                        <input type="email" id="email" placeholder="nama@email.com" class="w-full bg-gray-50 border rounded-2xl px-5 py-4 text-sm outline-none focus:border-orange-500 transition">
+                        <div id="err-email" class="text-red-600 text-[10px] font-bold mt-1 hidden">Format email salah!</div>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase mb-2 text-gray-500">Nomor Telepon</label>
+                        <input type="tel" id="telepon" placeholder="0812..." class="w-full bg-gray-50 border rounded-2xl px-5 py-4 text-sm outline-none focus:border-orange-500 transition">
+                        <div id="err-telepon" class="text-red-600 text-[10px] font-bold mt-1 hidden">Nomor telepon harus angka!</div>
+                    </div>
+                </div>
+
+                <div class="space-y-5">
+                    <h3 class="font-black uppercase text-xs tracking-widest border-b pb-2">Detail Produk</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase mb-2 text-gray-500">Kode Pesanan</label>
+                            <input type="text" id="kode" value="#JF-2026" readonly class="w-full bg-gray-100 border rounded-2xl px-5 py-4 text-sm outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase mb-2 text-gray-500">Ukuran</label>
+                            <select id="ukuran" onchange="updateSummary()" class="w-full bg-gray-50 border rounded-2xl px-5 py-4 text-sm outline-none">
+                                <option value="-">Pilih</option>
+                                <option value="S">S</option>
+                                <option value="M">M</option>
+                                <option value="L">L</option>
+                                <option value="XL">XL</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase mb-2 text-gray-500">Produk</label>
+                        <select id="produk" onchange="updateSummary()" class="w-full bg-gray-50 border rounded-2xl px-5 py-4 text-sm outline-none">
+                            <option value="">-- Pilih Produk --</option>
+                            <option value="Moonlight Shades|480000">Moonlight Shades - Rp 480.000</option>
+                            <option value="Daisy Shirt|580000">Daisy Shirt - Rp 580.000</option>
+                            <option value="Star Neon Jacket|700000">Star Neon Jacket - Rp 700.000</option>
+                            <option value="Rei Jacket|670000">Rei Jacket - Rp 670.000</option>
+                            <option value="Rozz Jacket|550000">Rozz Jacket - Rp 550.000</option>
+                            <option value="Gaby Half-Zipped|450000">Gaby Half-Zipped - Rp 450.000</option>
+                            <option value="Smith Sweatshirt|390000">Smith Sweatshirt - Rp 390.000</option>
+                        </select>
+                        <div id="err-produk" class="text-red-600 text-[10px] font-bold mt-1 hidden">Pilih produk dulu!</div>
+                    </div>
+                </div>
+
+                <div class="md:col-span-2 bg-gray-50 p-8 rounded-[2rem] border-2 border-dashed border-gray-200 grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="font-black uppercase text-xs tracking-widest mb-4">Ringkasan Pesanan</h3>
+                        <div class="text-sm space-y-2">
+                            <p class="flex justify-between text-gray-600">Produk: <span id="res-produk" class="font-bold text-black">-</span></p>
+                            <p class="flex justify-between text-gray-600">Ukuran: <span id="res-ukuran" class="font-bold text-black">-</span></p>
+                            <p class="flex justify-between text-lg border-t pt-2 mt-2 font-black italic">Harga: <span id="res-harga" class="text-orange-600">Rp 0</span></p>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold uppercase mb-2 text-gray-500">Alamat Pengiriman</label>
+                        <textarea id="alamat" rows="3" class="w-full bg-white border rounded-2xl px-5 py-3 text-sm outline-none focus:border-orange-500 transition"></textarea>
+                        <div id="err-alamat" class="text-red-600 text-[10px] font-bold mt-1 hidden">Alamat wajib diisi!</div>
+                    </div>
+                </div>
+
+                <div class="md:col-span-2">
+                    <label class="block text-[10px] font-bold uppercase mb-3 text-gray-500">Metode Pembayaran *</label>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <label class="flex items-center p-4 border rounded-2xl gap-3 cursor-pointer hover:bg-gray-50">
+                            <input type="radio" name="pembayaran" value="Transfer Bank" class="accent-black">
+                            <span class="text-xs font-bold uppercase">Transfer Bank</span>
+                        </label>
+                        <label class="flex items-center p-4 border rounded-2xl gap-3 cursor-pointer hover:bg-gray-50">
+                            <input type="radio" name="pembayaran" value="QRIS" class="accent-black">
+                            <span class="text-xs font-bold uppercase">QRIS</span>
+                        </label>
+                        <label class="flex items-center p-4 border rounded-2xl gap-3 cursor-pointer hover:bg-gray-50">
+                            <input type="radio" name="pembayaran" value="COD" class="accent-black">
+                            <span class="text-xs font-bold uppercase">COD</span>
+                        </label>
+                    </div>
+                    <div id="err-pembayaran" class="text-red-600 text-[10px] font-bold mt-2 italic hidden">Pilih metode pembayaran!</div>
+                </div>
+
+                <div class="md:col-span-2 space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <input type="checkbox" id="setuju" class="w-4 h-4 accent-black">
+                        <label for="setuju" class="text-[11px] font-bold uppercase text-gray-600 italic">Data yang saya isi sudah benar</label>
+                    </div>
+                    <button type="submit" class="w-full bg-black text-white font-black py-5 rounded-[2rem] uppercase tracking-widest shadow-xl hover:bg-orange-600 transition-all transform hover:scale-[1.02]">
+                        Kirim Pesanan <i class="fas fa-paper-plane ml-2"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <footer class="pt-20 pb-10 px-12 border-t border-gray-100 bg-[#F4F1EA]">
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+            <div class="space-y-6">
+                <div class="text-3xl font-black italic tracking-tighter uppercase text-black">JIFASHION</div>
+                <p class="text-gray-600 text-[13px] font-medium max-w-sm leading-relaxed uppercase tracking-wider">
+                    Hadirkan kemewahan lembut dalam keseharianmu bersama JIFASHION.
+                </p>
+            </div>
+            <div class="flex flex-col md:items-end space-y-4">
+                <h3 class="text-xs font-black uppercase tracking-[0.2em] text-black">Contact Us</h3>
+                <div class="text-[12px] font-bold text-gray-500 space-y-2 md:text-right uppercase tracking-tighter">
+                    <p>Email: <span class="text-black">najiyahramadhani@gmail.com</span></p>
+                    <p>WhatsApp: <span class="text-black">0813-6221-8331</span></p>
+                </div>
+            </div>
+        </div>
+        <div class="mt-20 pt-8 border-t border-gray-200 text-center">
+            <p class="text-[9px] font-black text-gray-400 uppercase tracking-[0.3em]">
+                © 2026 JIFASHION. UTS Praktikum Pemrograman Web Dasar — UMSU.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // MENGHUBUNGKAN TOMBOL BELI KE FORM
+        function beliLangsung(nama, harga) {
+            const selectProduk = document.getElementById('produk');
+            if (selectProduk) {
+                selectProduk.value = nama + "|" + harga;
+                updateSummary();
+                document.getElementById('checkout').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // UPDATE RINGKASAN PESANAN
+        function updateSummary() {
+            const select = document.getElementById('produk');
+            const ukuranSelect = document.getElementById('ukuran');
+            const resP = document.getElementById('res-produk');
+            const resU = document.getElementById('res-ukuran');
+            const resH = document.getElementById('res-harga');
+
+            if(select.value) {
+                const [nama, harga] = select.value.split('|');
+                resP.innerText = nama;
+                resU.innerText = ukuranSelect.value !== "-" ? ukuranSelect.value : "Pilih Ukuran";
+                resH.innerText = "Rp " + parseInt(harga).toLocaleString('id-ID');
+            } else {
+                resP.innerText = "-";
+                resU.innerText = "-";
+                resH.innerText = "Rp 0";
+            }
+        }
+
+        function showToast() {
+            const t = document.getElementById("toast");
+            t.className = "show";
+            setTimeout(() => { t.className = t.className.replace("show", ""); }, 3000);
+        }
+
+        // VALIDASI FORM
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const errorIds = ['err-nama', 'err-email', 'err-telepon', 'err-produk', 'err-alamat', 'err-pembayaran'];
+            errorIds.forEach(id => document.getElementById(id).classList.add('hidden'));
+
+            const nama = document.getElementById('nama').value;
+            const email = document.getElementById('email').value;
+            const telepon = document.getElementById('telepon').value;
+            const produk = document.getElementById('produk').value;
+            const alamat = document.getElementById('alamat').value;
+            const pembayaran = document.querySelector('input[name="pembayaran"]:checked');
+            const setuju = document.getElementById('setuju').checked;
+
+            let isValid = true;
+            if(!nama.trim()) { document.getElementById('err-nama').classList.remove('hidden'); isValid = false; }
+            if(!email.includes('@')) { document.getElementById('err-email').classList.remove('hidden'); isValid = false; }
+            if(!telepon || isNaN(telepon)) { document.getElementById('err-telepon').classList.remove('hidden'); isValid = false; }
+            if(!produk) { document.getElementById('err-produk').classList.remove('hidden'); isValid = false; }
+            if(!alamat.trim()) { document.getElementById('err-alamat').classList.remove('hidden'); isValid = false; }
+            if(!pembayaran) { document.getElementById('err-pembayaran').classList.remove('hidden'); isValid = false; }
+
+            if(isValid) {
+                if(!setuju) { alert("Harap centang persetujuan!"); return; }
+                if(confirm("Halo " + nama + ", kirim pesanan sekarang?")) {
+                    alert("Berhasil! Terima kasih sudah berbelanja.");
+                    this.reset();
+                    updateSummary();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
